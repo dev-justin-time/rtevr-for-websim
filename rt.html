@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rtrvr.ai | Try It, Remix Quest, Video Plan &amp; Signup</title>
+    <meta name="description" content="Explore a guided, simulated preview of rtrvr.ai, the Remix Quest case study, the video plan, and the JUSTINTIME signup. No account required.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="rtrvr.css">
+    <script src="js/rt-data.js"></script>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased leading-body">
+
+    <!-- Full-page promo video splash (remote first, local fallback) -->
+    <div id="promo-splash" class="promo-splash" role="dialog" aria-modal="true" aria-label="rtrvr.ai promo video">
+        <button id="promo-skip" class="promo-skip" type="button">Skip video →</button>
+        <video id="promo-video"
+               src="https://s3.us-west-1.wasabisys.com/gen-bp/1798674168467415063_136b5fe1-9fa7-4714-bee3-cb7441ad50cd.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=E1396ANHA9K3WHOSOLUU%2F20261230%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261230T235920Z&amp;X-Amz-Expires=86400&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline&amp;response-content-type=video%2Fmp4&amp;X-Amz-Signature=fb8e18a411552255f13799804b56f27f71cb16de233b39b6c26eb6891841f935"
+               data-fallback="promo.mp4"
+               autoplay muted playsinline controls preload="auto" aria-label="rtrvr.ai promo video"></video>
+        <p class="promo-splash-note">Sound is off — unmute in the player controls</p>
+    </div>
+
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 bg-ink text-paper px-4 py-2 rounded-control font-bold z-50">
+        Skip to main content
+    </a>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-40 bg-canvas/90 backdrop-blur border-b border-ink">
+        <div class="max-w-content mx-auto px-gutter">
+            <div class="flex justify-between items-center h-16 gap-3">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="#try" data-page-tab="try" class="text-2xl font-black text-ink tracking-display" aria-label="rtrvr dot a i, back to Try It">
+                        rtrvr<span class="inline-block w-2 h-2 bg-lime border border-ink mx-0.5 align-middle" aria-hidden="true"></span>ai
+                    </a>
+                    <span class="hidden lg:inline-block px-2 py-0.5 rounded-control text-[10px] font-mono font-bold uppercase tracking-widest bg-sky text-ink border border-ink">
+                        Simulation Mode
+                    </span>
+                </div>
+                <nav class="hidden md:flex items-center gap-2" aria-label="Main navigation">
+                    <a href="#try" data-page-tab="try" aria-current="page" class="page-tab text-sm font-bold text-ink px-3 py-1.5 rounded-control border border-ink bg-paper hover:bg-sky transition-colors">Try It</a>
+                    <a href="#quick" data-page-tab="quick" aria-current="false" class="page-tab text-sm font-bold text-ink px-3 py-1.5 rounded-control border border-ink bg-paper hover:bg-sky transition-colors">Remix Quest</a>
+                    <a href="#plan" data-page-tab="plan" aria-current="false" class="page-tab text-sm font-bold text-ink px-3 py-1.5 rounded-control border border-ink bg-paper hover:bg-sky transition-colors">Video Plan</a>
+                    <a href="#official-links" class="text-sm font-semibold text-ink hover:underline underline-offset-4 rounded-control px-2 py-1">Official Links</a>
+                    <a href="#signup" data-page-tab="signup" aria-current="false" class="ml-1 inline-flex items-center justify-center px-4 py-2 bg-lime text-ink border border-ink font-bold text-sm rounded-control shadow-lime hover:shadow-sky hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">Sign up</a>
+                </nav>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-control text-ink bg-paper border border-ink hover:bg-sky" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle mobile menu">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-ink">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#try" data-page-tab="try" aria-current="page" class="page-tab block px-3 py-2 rounded-control text-base font-bold text-ink border border-ink bg-paper hover:bg-sky">Try It</a>
+                <a href="#quick" data-page-tab="quick" aria-current="false" class="page-tab block px-3 py-2 rounded-control text-base font-bold text-ink border border-ink bg-paper hover:bg-sky">Remix Quest</a>
+                <a href="#plan" data-page-tab="plan" aria-current="false" class="page-tab block px-3 py-2 rounded-control text-base font-bold text-ink border border-ink bg-paper hover:bg-sky">Video Plan</a>
+                <a href="#official-links" class="block px-3 py-2 rounded-control text-base font-semibold text-ink hover:bg-sky">Official Links</a>
+                <a href="#signup" data-page-tab="signup" aria-current="false" class="block px-3 py-2 rounded-control text-base font-bold text-ink bg-lime border border-ink hover:bg-sky">Sign up</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="pt-16">
+
+        <!-- ============ PAGE 1: Try It ============ -->
+        <div id="page-try" class="page" data-page="try">
+
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden px-gutter pt-16 pb-section sm:pt-24">
+            <div class="max-w-content mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-control bg-paper border border-ink font-mono text-xs font-bold uppercase tracking-widest text-ink mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-coral border border-ink"></span>
+                    </span>
+                    Interactive Prototype Environment
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-ink leading-heading tracking-display mb-6">
+                    See what <span class="bg-lime border border-ink px-2 box-decoration-clone">rtrvr.ai</span> can do<br class="hidden sm:block"> before you commit.
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-lg sm:text-xl text-muted leading-body">
+                    Explore a guided, simulated preview of autonomous browser research and automation.
+                    <span class="text-ink font-semibold">No account required. No data leaves your browser.</span>
+                    All actions below are clearly simulated for demonstration purposes.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#builder" class="inline-flex items-center justify-center px-7 py-3.5 border border-ink text-base font-bold rounded-control text-paper bg-ink shadow-lime hover:shadow-sky hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+                        Build my preview
+                    </a>
+                    <a href="#demo" class="inline-flex items-center justify-center px-7 py-3.5 border border-ink text-base font-bold rounded-control text-ink bg-paper shadow-sky hover:shadow-lime hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+                        Explore the demo
+                    </a>
+                </div>
+                <p class="mt-6 text-sm text-muted flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    100% Client-side simulation. Zero telemetry.
+                </p>
+            </div>
+        </section>
+
+        <!-- Builder / Media Pack Upload Section -->
+        <section id="builder" class="px-gutter py-section scroll-mt-20">
+            <div class="max-w-content mx-auto">
+                <div class="mb-10">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">01 &middot; Configure</p>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink leading-heading tracking-display mb-4">Configure Your Preview</h2>
+                    <p class="text-muted leading-body max-w-3xl">Upload illustrative brand assets and set preferences to customize the simulated output. <span class="text-ink font-semibold">Files are processed locally in your browser and are never uploaded to any server.</span></p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Upload Area -->
+                    <div class="bg-paper border border-ink rounded-card p-card shadow-lime space-y-6">
+                        <h3 class="text-lg font-extrabold text-ink flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            Brand Assets (Local Only)
+                        </h3>
+
+                        <!-- Dropzone -->
+                        <div id="dropzone" class="border-2 border-dashed border-ink rounded-control p-8 text-center bg-canvas hover:bg-sky/40 transition-colors cursor-pointer" tabindex="0" role="button" aria-label="Upload brand logo image">
+                            <input type="file" id="logo-upload" class="hidden" accept="image/*" aria-describedby="upload-desc">
+                            <div id="upload-placeholder">
+                                <svg class="mx-auto h-12 w-12 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p class="mt-2 text-sm font-semibold text-ink">Click to upload or drag and drop</p>
+                                <p id="upload-desc" class="text-xs text-muted mt-1">PNG, JPG, SVG up to 5MB (Simulated)</p>
+                            </div>
+                            <div id="upload-preview" class="hidden">
+                                <img id="preview-image" src="" alt="Brand logo preview" class="max-h-32 mx-auto rounded-card border border-ink mb-2">
+                                <p class="text-sm font-semibold text-ink">Image loaded locally</p>
+                                <button type="button" id="remove-image" class="mt-2 text-xs font-bold text-ink underline underline-offset-2 hover:text-coral">Remove</button>
+                            </div>
+                        </div>
+
+                        <!-- Guidelines -->
+                        <div>
+                            <label for="guidelines" class="block text-sm font-bold text-ink mb-2">Research Guidelines / Context</label>
+                            <textarea id="guidelines" rows="4" class="w-full bg-canvas border border-ink rounded-control px-4 py-3 text-ink placeholder-muted resize-none" placeholder="e.g., Focus on sustainable packaging competitors in the EU market..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview & Controls -->
+                    <div class="bg-paper border border-ink rounded-card p-card shadow-sky space-y-6">
+                        <h3 class="text-lg font-extrabold text-ink flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                            Live Preview Controls
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="color-primary" class="block text-sm font-bold text-ink mb-2">Primary Brand Color</label>
+                                <div class="flex items-center gap-3">
+                                    <input type="color" id="color-primary" value="#171717" class="h-10 w-20 rounded-control cursor-pointer bg-paper border border-ink p-1">
+                                    <span id="color-primary-hex" class="text-sm font-mono text-muted">#171717</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="color-accent" class="block text-sm font-bold text-ink mb-2">Accent Color</label>
+                                <div class="flex items-center gap-3">
+                                    <input type="color" id="color-accent" value="#D6F05A" class="h-10 w-20 rounded-control cursor-pointer bg-paper border border-ink p-1">
+                                    <span id="color-accent-hex" class="text-sm font-mono text-muted">#D6F05A</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Preview Box -->
+                        <div class="mt-4 p-4 rounded-control bg-canvas border border-ink">
+                            <p class="text-xs font-mono font-bold text-muted mb-3 uppercase tracking-widest">Simulated Output Preview</p>
+                            <div class="flex items-center gap-4">
+                                <div id="preview-logo-box" class="w-12 h-12 rounded-card bg-paper flex items-center justify-center text-[10px] font-mono text-muted border border-ink overflow-hidden">
+                                    <span>No Logo</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-extrabold text-ink" style="color: var(--preview-primary, #171717)">Acme Research Corp</h4>
+                                    <p class="text-sm text-muted">Automated market analysis generated</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 h-2 w-full bg-paper border border-ink rounded-control overflow-hidden">
+                                <div class="h-full transition-all duration-500" style="width: 65%; background-color: var(--preview-accent, #D6F05A);"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-2 p-3 rounded-control bg-sky border border-ink">
+                            <svg class="w-5 h-5 text-ink flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <p class="text-xs text-ink leading-body">This preview updates in real-time based on your inputs. No data is transmitted. This is a frontend demonstration only.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practical Demo Section -->
+        <section id="demo" class="px-gutter py-section scroll-mt-20">
+            <div class="max-w-content mx-auto">
+                <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">02 &middot; Simulated demo</p>
+                        <h2 class="text-3xl sm:text-5xl font-black text-ink leading-heading tracking-display mb-2">Simulated Research Demo</h2>
+                        <p class="text-muted leading-body">Watch how rtrvr.ai navigates, extracts, and organizes data. <span class="text-ink font-semibold">All browser actions below are simulated.</span></p>
+                    </div>
+                    <button id="run-demo-btn" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink text-paper border border-ink font-bold rounded-control shadow-lime hover:shadow-sky hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-x-0 disabled:translate-y-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Run Sample Research
+                    </button>
+                </div>
+
+                <!-- Demo Interface -->
+                <div class="bg-paper border border-ink rounded-card shadow-sky overflow-hidden">
+                    <!-- Browser Chrome -->
+                    <div class="bg-canvas px-4 py-3 border-b border-ink flex items-center gap-4">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-coral border border-ink"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow border border-ink"></div>
+                            <div class="w-3 h-3 rounded-full bg-mint border border-ink"></div>
+                        </div>
+                        <div class="flex-1 bg-paper rounded-control px-3 py-1.5 text-xs font-mono text-muted flex items-center gap-2 border border-ink overflow-hidden">
+                            <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            <span class="truncate">simulator://rtrvr.ai/research-session-8842</span>
+                        </div>
+                    </div>
+
+                    <!-- Demo Content Area -->
+                    <div class="grid md:grid-cols-3 min-h-[400px]">
+                        <!-- Terminal / Log (dark fill reserved for code areas) -->
+                        <div class="md:col-span-1 bg-ink border-b md:border-b-0 md:border-r border-ink p-4 font-mono text-xs overflow-y-auto custom-scrollbar max-h-[500px]" id="demo-log" aria-live="polite" aria-label="Simulation progress log">
+                            <div class="text-paper/60 mb-2"># Ready to initialize simulation...</div>
+                            <div class="text-paper/60 mb-2"># Click "Run Sample Research" to begin.</div>
+                        </div>
+
+                        <!-- Visualization / Results -->
+                        <div class="md:col-span-2 p-card bg-paper relative">
+                            <!-- Idle State -->
+                            <div id="demo-idle" class="absolute inset-0 flex flex-col items-center justify-center text-muted">
+                                <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <p class="text-lg font-extrabold text-ink">Simulation Standby</p>
+                                <p class="text-sm text-muted">Waiting for user initiation...</p>
+                            </div>
+
+                            <!-- Progress State -->
+                            <div id="demo-progress" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8">
+                                <div class="w-full max-w-md space-y-4">
+                                    <div class="flex justify-between gap-3 text-sm font-mono font-bold text-ink">
+                                        <span id="progress-step-text">Initializing...</span>
+                                        <span id="progress-percent">0%</span>
+                                    </div>
+                                    <div class="h-2 bg-canvas rounded-control overflow-hidden border border-ink">
+                                        <div id="progress-bar" class="h-full bg-lime transition-all duration-500 ease-out" style="width: 0%"></div>
+                                    </div>
+                                    <div class="relative h-32 bg-canvas rounded-control border border-ink p-3 overflow-hidden">
+                                        <div id="scanning-line" class="absolute left-0 right-0 h-1 bg-coral animate-scan hidden"></div>
+                                        <p class="font-mono text-xs text-muted" id="demo-action-detail">Allocating secure browser context...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Complete State -->
+                            <div id="demo-complete" class="hidden space-y-4">
+                                <div class="flex flex-wrap items-center gap-2 mb-4">
+                                    <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <h3 class="text-lg font-extrabold text-ink">Research Compiled Successfully</h3>
+                                    <span class="px-2 py-0.5 rounded-control text-xs font-mono font-bold bg-lime text-ink border border-ink">Simulated Data</span>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-4" id="results-container">
+                                    <!-- Result cards injected via JS -->
+                                </div>
+
+                                <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-ink">
+                                    <button onclick="copyResults()" class="inline-flex items-center gap-2 px-4 py-2 bg-paper hover:bg-sky text-ink rounded-control text-sm font-bold transition-colors border border-ink">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                                        Copy Summary
+                                    </button>
+                                    <button onclick="downloadResults()" class="inline-flex items-center gap-2 px-4 py-2 bg-paper hover:bg-sky text-ink rounded-control text-sm font-bold transition-colors border border-ink">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                        Download JSON
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Homework / Pitch Assignment Section -->
+        <section id="pitch" class="px-gutter py-section scroll-mt-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">03 &middot; Practice</p>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink leading-heading tracking-display mb-4">Learner Pitch Assignment</h2>
+                    <p class="text-muted leading-body">Use the simulated results above to complete this concise exercise. Practice articulating the value of automated research.</p>
+                </div>
+
+                <div class="bg-paper border border-ink rounded-card shadow-lime p-card sm:p-8 space-y-6">
+                    <ol class="space-y-4">
+                        <li class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-card bg-ink text-paper flex items-center justify-center font-mono font-bold text-sm border border-ink">1</span>
+                            <div>
+                                <h4 class="text-ink font-extrabold mb-1">Review the Simulated Results</h4>
+                                <p class="text-sm text-muted leading-body">Examine the structured data cards generated in the demo above. Note how unstructured web data was transformed into actionable insights.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-card bg-ink text-paper flex items-center justify-center font-mono font-bold text-sm border border-ink">2</span>
+                            <div>
+                                <h4 class="text-ink font-extrabold mb-1">Identify 3 Key Takeaways</h4>
+                                <p class="text-sm text-muted leading-body">Based on the fictional "Eco-friendly packaging" data, list three strategic advantages this automation provides over manual research.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-card bg-ink text-paper flex items-center justify-center font-mono font-bold text-sm border border-ink">3</span>
+                            <div>
+                                <h4 class="text-ink font-extrabold mb-1">Draft Your Automation Pitch</h4>
+                                <p class="text-sm text-muted leading-body">Compose a 3-sentence pitch to a hypothetical CTO explaining why they should adopt rtrvr.ai for their competitive intelligence workflow.</p>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <div class="pt-6 border-t border-ink">
+                        <button id="copy-pitch-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink text-paper border border-ink font-bold rounded-control shadow-sky hover:shadow-lime hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            Copy Pitch Outline Template
+                        </button>
+                        <p id="pitch-copied-msg" class="hidden mt-2 text-sm font-semibold text-ink flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Template copied to clipboard!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Kit Section -->
+        <section id="brand" class="px-gutter py-section scroll-mt-20">
+            <div class="max-w-content mx-auto">
+                <div class="mb-10">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">04 &middot; Brand kit</p>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink leading-heading tracking-display mb-4">Illustrative Brand Kit</h2>
+                    <p class="text-muted leading-body max-w-3xl">Design tokens and typographic choices used in this prototype. <span class="text-ink font-semibold">Note: These assets are strictly illustrative for this demo environment and do not represent an official rtrvr.ai media kit.</span></p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Palette -->
+                    <div class="md:col-span-2 bg-paper border border-ink rounded-card p-card shadow-lime">
+                        <h3 class="font-mono text-xs font-bold text-muted uppercase tracking-widest mb-4">Color Palette</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#F7F4EC"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Canvas</p>
+                                    <p class="text-xs font-mono text-muted">#F7F4EC</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#FFFDF7"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Paper</p>
+                                    <p class="text-xs font-mono text-muted">#FFFDF7</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#171717"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Ink</p>
+                                    <p class="text-xs font-mono text-muted">#171717</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#686868"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Muted</p>
+                                    <p class="text-xs font-mono text-muted">#686868</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#8FD3F4"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Sky</p>
+                                    <p class="text-xs font-mono text-muted">#8FD3F4</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#D6F05A"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Lime</p>
+                                    <p class="text-xs font-mono text-muted">#D6F05A</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#8FE0B5"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Mint</p>
+                                    <p class="text-xs font-mono text-muted">#8FE0B5</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#FFD84D"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Yellow</p>
+                                    <p class="text-xs font-mono text-muted">#FFD84D</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#FF806B"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Coral</p>
+                                    <p class="text-xs font-mono text-muted">#FF806B</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                <div class="w-10 h-10 rounded-card border border-ink shrink-0" style="background:#F3A6C7"></div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-ink leading-tight">Pink</p>
+                                    <p class="text-xs font-mono text-muted">#F3A6C7</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-xs text-muted leading-body">Palette values are visual approximations of the rtrvr.ai docs look, not official brand tokens.</p>
+                    </div>
+
+                    <!-- Typography -->
+                    <div class="bg-paper border border-ink rounded-card p-card shadow-sky">
+                        <h3 class="font-mono text-xs font-bold text-muted uppercase tracking-widest mb-4">Typography</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-3xl font-black text-ink leading-heading tracking-display">Inter</p>
+                                <p class="text-xs text-muted mt-1 leading-body">Display &amp; body &middot; ui-sans-serif, system-ui, sans-serif</p>
+                                <p class="text-sm text-muted mt-2">Aa Bb Cc 123</p>
+                            </div>
+                            <div class="pt-4 border-t border-ink">
+                                <p class="text-xl font-mono font-bold text-ink">ui-monospace</p>
+                                <p class="text-xs text-muted mt-1 leading-body">Code, labels &amp; status &middot; SFMono-Regular, Menlo, monospace</p>
+                                <p class="text-sm font-mono text-muted mt-2">const ai = true;</p>
+                            </div>
+                            <div class="pt-4 border-t border-ink space-y-1">
+                                <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">Eyebrow label</p>
+                                <p class="text-xs text-muted leading-body">Headings: heavy weight &middot; leading 0.96 &middot; tracking -0.055em</p>
+                                <p class="text-xs text-muted leading-body">Body copy: leading 1.55 &middot; muted color</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wordmark Treatment -->
+                    <div class="bg-paper border border-ink rounded-card p-card shadow-lime">
+                        <h3 class="font-mono text-xs font-bold text-muted uppercase tracking-widest mb-4">Wordmark Treatment</h3>
+                        <div class="bg-canvas p-4 rounded-card border border-ink flex items-center justify-center h-32">
+                            <span class="text-3xl font-black text-ink tracking-display">rtrvr<span class="inline-block w-2.5 h-2.5 bg-lime border border-ink mx-0.5 align-middle" aria-hidden="true"></span>ai</span>
+                        </div>
+                        <p class="text-xs text-muted mt-3 leading-body">Text-based logotype. No fabricated official logos are used in this prototype.</p>
+                    </div>
+
+                    <!-- Usage Note -->
+                    <div class="md:col-span-2 lg:col-span-4 bg-yellow border border-ink rounded-card p-card">
+                        <h3 class="font-mono text-xs font-bold text-ink uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            Disclaimer
+                        </h3>
+                        <p class="text-sm text-ink leading-body max-w-3xl">
+                            This is a standalone promotional prototype. All brand assets, simulated data, and interface elements are for demonstrative purposes only. No real backend integration exists here.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Official Links Section -->
+        <section id="official-links" class="px-gutter py-section scroll-mt-20 border-t border-ink">
+            <div class="max-w-content mx-auto">
+                <div class="mb-10">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">05 &middot; Official resources</p>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink leading-heading tracking-display mb-4">Official rtrvr.ai links</h2>
+                    <p class="text-muted leading-body max-w-3xl">These cards point to official rtrvr.ai pages. Each card says what you will find there. All links open in a new tab.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/docs" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">01 &middot; Docs</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Documentation</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">The main docs. Read guides for the browser agent, setup, and daily use.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/docs &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/docs/quick-start" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">02 &middot; Quick start</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Quick start guide</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Short setup steps. Run your first task in Chrome without reading the full docs.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/docs/quick-start &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://chromewebstore.google.com/detail/retriever-ai-web-agent/jldogdgepmcedfdhgnmclgemehfhpomg" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">03 &middot; Chrome extension</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Chrome Web Store</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Install the rtrvr.ai browser agent. Chrome shows the permissions and asks you to confirm.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">chromewebstore.google.com &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/pricing#free-mode" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">04 &middot; Pricing</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Plans and Free Mode</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Compare plans and check what the Free Mode includes before you pay.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/pricing#free-mode &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/terms#free-mode" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">05 &middot; Terms</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Free Mode terms</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">The rules and limits for using rtrvr.ai without a paid plan.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/terms#free-mode &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/docs/api" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">06 &middot; API</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">API documentation</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Call the agent from your app, CLI, or SDK. Send a job and starting URLs, then get structured output back.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/docs/api &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/docs/mcp" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">07 &middot; MCP</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">MCP documentation</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Connect rtrvr.ai to MCP clients and other agents.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/docs/mcp &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/blog/rtrvr-ai-privacy-security-how-we-handle-your-data" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">08 &middot; Security</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Security overview</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Read how rtrvr.ai handles your data and keeps it safe.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/blog &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/privacy" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">09 &middot; Privacy</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Privacy notice</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">See what data rtrvr.ai collects and how it is used.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/privacy &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="px-gutter py-section scroll-mt-20 border-t border-ink">
+            <div class="max-w-content mx-auto">
+                <div class="mb-10">
+                    <p class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">06 &middot; Resources</p>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink leading-heading tracking-display mb-4">More links, by value</h2>
+                    <p class="text-muted leading-body max-w-3xl">Extra links from the project notes. Most useful first. All links open in a new tab.</p>
+                </div>
+
+                <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-4">Project links</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-sky text-ink" href="https://s3.us-west-1.wasabisys.com/gen-bp/1798674168467415063_136b5fe1-9fa7-4714-bee3-cb7441ad50cd.mp4" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">01 &middot; Promo video</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Promo video file (MP4)</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">The promo video used by the splash player. If it does not load, the player uses the local promo.mp4.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">wasabisys.com &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-sky text-ink" href="https://websim.com/@ou812/rtrvr-ai-preview" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">02 &middot; Prototype</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Websim prototype</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">The original rtrvr.ai preview prototype on Websim.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">websim.com &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-sky text-ink" href="https://www.youtube.com/watch?v=gJe0GgJd5ak" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">03 &middot; YouTube</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Promo video on YouTube</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Watch the promo video on YouTube.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">youtube.com &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-sky text-ink" href="https://chat.qwen.ai/s/deploy/t_0332bcce-15ed-4f2d-aebe-a607933cc0de" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">04 &middot; Qwen</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Qwen deploy chat</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">The Qwen chat that was used to deploy a build.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">chat.qwen.ai &rarr;</span>
+                    </a>
+                </div>
+
+                <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-4">More official rtrvr.ai links</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/?ref=JUSTINTIME" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">01 &middot; Sign up</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Sign up with JUSTINTIME</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Open the rtrvr.ai signup page with the referral (promo) code JUSTINTIME.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/?ref=JUSTINTIME &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/pricing" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">02 &middot; Pricing</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Pricing</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">See all rtrvr.ai plans and prices.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/pricing &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/skill.zip" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">03 &middot; Skill</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">Download skill .zip</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Download the rtrvr.ai skill package.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/skill.zip &rarr;</span>
+                    </a>
+
+                    <a class="doc-link-card flex flex-col gap-2 bg-paper border border-ink rounded-card p-card shadow-lime text-ink" href="https://rtrvr.ai/llms-full.txt" target="_blank" rel="noopener noreferrer">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">04 &middot; llms.txt</span>
+                        <h3 class="text-lg font-extrabold text-ink leading-tight">llms-full.txt</h3>
+                        <p class="flex-1 text-sm text-muted leading-body">Point any agent at this full text file for rtrvr.ai context.</p>
+                        <span class="font-mono text-[11px] font-semibold text-ink mt-1 break-words">rtrvr.ai/llms-full.txt &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    
+<nav class="pagination" aria-label="Page navigation">
+  <a class="page-link next" href="#quick" data-page-tab="quick"><span class="kicker">Next page</span><span class="label">Remix Quest &rarr;</span></a>
+</nav>
+        </div>
+
+        <!-- ============ PAGE 2: Remix Quest (from quick.html) ============ -->
+        <div id="page-quick" class="page rtrvr-doc" data-page="quick" hidden>
+            <div class="app-container">
+                <header class="app-header"><span class="subtitle">WEBSIM MAKER FIELD NOTES · RESEARCH TO PLAYABLE PROTOTYPE</span><h1>Remix Quest: a 60-second playable Websim challenge</h1><p class="subtitle">A small case study turning visible Websim patterns into a remixable browser-game direction—not a claim about market demand.</p><div class="grid-2"><div><span class="chip">Case study + starter kit</span><p>See what was observed, try the concept in this page, then take the ready-to-copy build prompt to Websim.</p></div><div><button class="btn primary" id="download-zip">Build and download ZIP</button><p class="text-muted" id="download-status" role="status">Preparing the complete local starter kit…</p></div></div></header>
+                <nav class="app-nav" aria-label="Remix Quest sections"><a href="#overview">Case study</a><a href="#evidence">Observed evidence</a><a href="#concept">Remix Quest</a><a href="#validation">Validation plan</a><a href="#starter-kit">Starter kit</a><a href="#sources">Sources</a></nav>
+<section id="overview"><div class="section-header"><h2>From public signals to a testable idea</h2><span class="section-sub">A bounded read of visible pages, followed by a prototype hypothesis.</span></div><div class="grid-3"><div class="card kpi"><span class="kpi-label">Evidence notes</span><span class="kpi-value">04</span><span class="text-muted">including one read limitation</span></div><div class="card kpi"><span class="kpi-label">Validation checks</span><span class="kpi-value">03</span><span class="text-muted">proposed tests, not completed</span></div><div class="card kpi"><span class="kpi-label">Prototype round</span><span class="kpi-value">60 sec</span><span class="text-muted">one simple, repeatable action</span></div></div><article class="card"><div class="card-header"><h3 class="card-title">The starting prompt</h3><span class="card-badge">Research brief</span></div><blockquote id="starting-prompt">Loading supplied research brief…</blockquote><p class="text-muted">Engagement counts are observations—not proof of demand. The prompt’s limits apply to the interpretation throughout this case study.</p></article><div class="grid-2"><article class="card"><div class="card-header"><h3 class="card-title">Prototype hypothesis</h3><span class="chip warn">To test</span></div><p>If the first action is obvious and feedback is immediate, a small 60-second challenge may be easy to understand and enjoyable to remix. This is a prototype hypothesis drawn from a limited sample, not a market-demand finding.</p></article><article class="card"><div class="card-header"><h3 class="card-title">What the evidence can—and cannot—say</h3></div><p>Playful projects, simulations, and small utilities were visible in the pages reviewed. Some listings also showed engagement counts. Those page snapshots do not establish why people visited, whether they returned, or whether a new challenge would be wanted.</p><p class="text-muted">The sample is limited to rendered public pages and their visible titles, descriptions, labels, and counts. The Showcase embed was unavailable during the read; no claim here depends on its hidden content.</p></article></div></section><section id="evidence"><div class="section-header"><h2>Observed evidence</h2><span class="section-sub">Each note separates what appeared on the page from what can reasonably be inferred.</span></div><div class="grid-2" id="evidence-list"><div class="empty-note">Loading evidence from the supplied case study…</div></div></section><section id="actions"><div class="section-header"><h2>Actions actually taken</h2><span class="section-sub">The work behind this case study—no live integrations or user research are implied.</span></div><article class="card"><ol class="item-list" id="action-list"><li class="empty-note">Loading recorded research actions…</li></ol></article></section><section id="concept"><div class="section-header"><h2>The finished concept: Remix Quest</h2><span class="section-sub">A deliberately tiny, single-screen MVP direction.</span></div><article class="card"><span class="story-kicker">PROTOTYPE DIRECTION</span><h3 class="story-title">One clear action. One visible score. One minute to play.</h3><p id="concept-conclusion">Loading the supplied case-study conclusion…</p><p>The concept keeps the first playable interaction obvious and gives a player a simple outcome to explain. A remix prompt invites a safe variation without requiring an account, backend, tracking, or external API in the proposed MVP.</p></article><div class="grid-2"><article class="card"><div class="card-header"><h3 class="card-title">Try the live page prototype</h3><span class="card-badge">Runs in this page</span></div><p class="text-muted">A small local interaction preview—not an externally built or user-tested app.</p><div class="grid-2"><div class="card kpi"><span class="kpi-label">Time left</span><span class="kpi-value" id="quest-timer">60</span><span class="text-muted">seconds</span></div><div class="card kpi"><span class="kpi-label">Score</span><span class="kpi-value" id="quest-score">0</span><span class="text-muted">points</span></div></div><p id="quest-status" role="status" aria-live="polite">Ready when you are. Start the round, then catch a spark.</p><div class="grid-2"><button class="btn primary" id="quest-start">Start challenge</button><button class="btn" id="quest-action" disabled>Catch a spark · +10</button></div><p class="text-muted">Instructions: start the round, then activate “Catch a spark” as many times as you like before the timer ends. Each catch adds 10 points.</p><button class="btn" id="copy-remix">Copy remix prompt</button><p class="text-muted" id="copy-status" role="status" aria-live="polite">The prompt below is also selectable if clipboard access is unavailable.</p></article><article class="card"><div class="card-header"><h3 class="card-title">Ready-to-copy Websim build prompt</h3><span class="card-badge">Use as the next step</span></div><p id="websim-prompt">Loading the supplied Websim prompt…</p><button class="btn" id="copy-websim-prompt">Copy Websim prompt</button><p class="text-muted">Copy this prompt and paste it into your Websim workflow. No destination URL or live integration is assumed here.</p></article></div></section><section id="validation"><div class="section-header"><h2>Three user-validation tests</h2><span class="section-sub">Proposed observations for real participants—none have been run as part of this case study.</span></div><div class="grid-3" id="validation-list"><div class="empty-note">Loading the supplied validation plan…</div></div></section><section id="starter-kit"><div class="section-header"><h2>Downloadable local starter kit</h2><span class="section-sub">A real, uncompressed ZIP assembled in your browser from the listed file contents.</span></div><div class="grid-2"><article class="card"><div class="card-header"><h3 class="card-title">Files in the package</h3><span class="card-badge" id="file-count">11 files</span></div><ul class="item-list" id="package-files"><li>README.md</li><li>package.json</li><li>index.html</li><li>styles.css</li><li>app.js</li><li>logic/research.js</li><li>logic/validation.js</li><li>templates/websim-remix-quest.json</li><li>assets/quest-mark.svg</li><li>SOURCES.md</li><li>data/case-study.json</li></ul><p class="text-muted">Open index.html directly to run locally. No external dependencies, API keys, accounts, or network calls are required.</p></article><article class="card"><div class="card-header"><h3 class="card-title">Build status</h3><span class="chip up">Browser-side ZIP</span></div><p id="package-status" role="status" aria-live="polite">A one-time automatic download will be attempted when the page loads. Your browser may block automatic downloads; use the button below whenever you’re ready.</p><button class="btn primary" id="download-zip-secondary">Build and download ZIP</button><p class="text-muted">The archive contains the project file contents, not just a filename list. The local prototype is a starter to inspect and adapt, not an official rtrvr.ai SDK or API client.</p></article></div><details class="disclosure"><summary>What’s included in the local starter?</summary><p>A runnable single-page challenge, responsive local styling, research and validation notes, a Websim-ready template, a local SVG mark, source references, and case-study data. The implementation is intentionally small and does not connect to external services.</p></details></section><section id="sources"><div class="section-header"><h2>Sources &amp; scope</h2><span class="section-sub">Links point to the supplied public pages and documentation.</span></div><div class="grid-2" id="source-list"><div class="empty-note">Loading source references…</div></div><article class="card"><div class="card-header"><h3 class="card-title">Affiliate information · separate from this case study</h3><span class="card-badge">Secondary note</span></div><p>The supplied affiliate-page snapshot describes a PromoteKit program, a listed reward of $2.50 on referred payments, and PayPal payouts. These details are unrelated to the research findings above; terms and payout requirements can change, so check the live affiliate page and dashboard before relying on them.</p><a href="https://rtrvr.ai/affiliate" target="_blank" rel="noreferrer">Official affiliate program ↗</a></article><p class="text-muted">This case study is based on a limited read of visible page content. The starter kit is an independent, unofficial scaffold inspired in part by the supplied rtrvr.ai documentation; it is not an official SDK, API client, or live service integration.</p></section>
+<nav class="pagination" aria-label="Page navigation">
+  <a class="page-link prev" href="#try" data-page-tab="try"><span class="kicker">Previous page</span><span class="label">&larr; Try It</span></a>
+  <a class="page-link next" href="#plan" data-page-tab="plan"><span class="kicker">Next page</span><span class="label">Video Plan &rarr;</span></a>
+</nav>
+            </div>
+        </div>
+
+        <!-- ============ PAGE 3: Video Plan (from plan.html) ============ -->
+        <div id="page-plan" class="page rtrvr-doc" data-page="plan" hidden>
+            <div class="app-container">
+                <header class="app-header">
+    <h1>rtrvr.ai Video Prompt, YouTube Description &amp; Use Cases</h1>
+    <span class="subtitle">A copy-ready promotional resource for communicating browser-agent workflows clearly and responsibly.</span>
+    <p>Use the prompt to guide a promotional video, the description and keywords to prepare its YouTube listing, and the examples to explore possible workflows. Keep demonstrations grounded in real product behavior and review outputs before relying on them.</p>
+    <p><a href="https://rtrvr.ai">Explore rtrvr.ai: https://rtrvr.ai</a></p>
+  </header>
+                <nav class="app-nav" aria-label="Video plan sections">
+    <a href="#video-prompt">Video prompt</a>
+    <a href="#youtube-copy">YouTube copy</a>
+    <a href="#use-cases">25 use cases</a>
+    <a href="#promotion">Promotion methods</a>
+    <a href="#review-and-cta">Review &amp; CTA</a>
+  </nav>
+
+    <section id="video-prompt">
+      <div class="section-header">
+        <h2>01 · Video-generation prompt</h2>
+        <span class="section-sub">Copy-ready · preserve the stated scope</span>
+      </div>
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Creative brief</h3>
+          <button class="btn" type="button" data-copy="video-prompt-text">Copy prompt</button>
+        </div>
+        <p>Use this prompt as supplied. It describes the intended tone, workflow, visual direction, and guardrails.</p>
+        <pre id="video-prompt-text">Create a polished promotional video for rtrvr.ai, an AI browser agent. Feature a confident, approachable female AI agent guiding a busy professional through a realistic browser workflow. Show her researching across web pages, moving between browser tabs, gathering useful information, and organizing the findings into a clear, shareable result. Use a visual before-and-after: a cluttered, repetitive task becomes an organized workflow the person can review. Keep the tone capable, human, and reassuring, with warm natural lighting, elegant modern visuals, subtle interface accents, and smooth cinematic transitions. End with a clean rtrvr.ai brand moment and the line: “Let your browser do the busywork.” Avoid fabricated product claims, unreadable interface text, unsupported integrations, and extra logos.</pre>
+      </article>
+    </section>
+
+    <section id="youtube-copy">
+      <div class="section-header">
+        <h2>02 · YouTube publishing copy</h2>
+        <span class="section-sub">Description and keywords are separate copy blocks</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">YouTube description</h3>
+            <button class="btn" type="button" data-copy="youtube-description-text">Copy description</button>
+          </div>
+          <pre id="youtube-description-text">Meet rtrvr.ai: an AI browser agent designed to help with research and repetitive browser work. It can navigate web pages, gather information, and organize findings into useful outputs—so you can spend less time on busywork and more time reviewing what matters.
+
+In this video, see how a browser agent can help turn a scattered web task into a clearer workflow: research information, move across tabs, collect useful details, and prepare organized results for human review.
+
+Explore practical workflows for research, sales preparation, marketing, operations, spreadsheets, and everyday productivity. The right workflow depends on the site, the information available, and the task you want to complete.
+
+Try rtrvr.ai for your browser workflows: https://rtrvr.ai
+
+CHAPTERS
+00:00 Meet rtrvr.ai
+00:15 From busywork to a browser workflow
+00:30 Research and organize information
+00:45 Practical use cases
+01:00 Let your browser do the busywork
+
+ABOUT THIS VIDEO
+This overview describes potential workflows for an AI browser agent. Review results before relying on them, especially for important decisions or actions.
+
+#AI #BrowserAgent #Automation</pre>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">SEO keywords</h3>
+            <button class="btn" type="button" data-copy="seo-keywords-text">Copy keywords</button>
+          </div>
+          <p>Comma-separated keyword string.</p>
+          <pre id="seo-keywords-text">rtrvr.ai, rtrvr, Retriever AI, AI browser agent, browser automation, AI agent, web research automation, browser productivity, research assistant, AI workflow automation, automate browser tasks, web data collection, spreadsheet automation, sales research, lead research, competitive research, market research, vendor comparison, content research, SEO research, operations automation, repetitive task automation, AI productivity tools, browser assistant, business workflow automation</pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="use-cases">
+      <div class="section-header">
+        <h2>03 · Use cases</h2>
+        <span class="section-sub">25 examples · grouped by category · possibilities depend on the site, available information, and task</span>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Find a workflow</h3>
+          <span class="card-badge" id="use-case-count">25 use cases</span>
+        </div>
+        <div class="grid-2">
+          <label>Search use cases
+            <input type="search" id="use-case-search" placeholder="Search by task or category" aria-label="Search use cases">
+          </label>
+          <label>Filter category
+            <select id="use-case-category" aria-label="Filter use cases by category">
+              <option value="all">All categories</option>
+              <option value="research">Research</option>
+              <option value="sales">Sales</option>
+              <option value="marketing">Marketing</option>
+              <option value="operations">Operations</option>
+              <option value="customer experience">Customer experience</option>
+              <option value="recruiting">Recruiting</option>
+              <option value="finance and administration">Finance and administration</option>
+              <option value="personal productivity">Personal productivity</option>
+            </select>
+          </label>
+        </div>
+        <p id="use-case-results" aria-live="polite">Showing all 25 use cases.</p>
+      </div>
+
+      <section aria-labelledby="research-heading" data-category-group="research">
+        <div class="section-header"><h3 id="research-heading">Research</h3><span class="section-sub">01–05</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="research"><span class="item-num">01</span><h4>Competitive research</h4><p>Compare competitors' public websites, offerings, and positioning, then organize findings for review.</p></article>
+          <article class="card" data-use-case data-category="research"><span class="item-num">02</span><h4>Market and trend research</h4><p>Gather information from relevant web pages and turn it into a structured overview.</p></article>
+          <article class="card" data-use-case data-category="research"><span class="item-num">03</span><h4>Vendor comparison</h4><p>Collect comparable details from vendor pages to support a purchasing shortlist.</p></article>
+          <article class="card" data-use-case data-category="research"><span class="item-num">04</span><h4>Product and price monitoring</h4><p>Check selected product pages for prices or availability and organize what the pages show.</p></article>
+          <article class="card" data-use-case data-category="research"><span class="item-num">05</span><h4>Policy and regulation research</h4><p>Find and organize information from public agency and policy pages.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="sales-heading" data-category-group="sales">
+        <div class="section-header"><h3 id="sales-heading">Sales</h3><span class="section-sub">06–10</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="sales"><span class="item-num">06</span><h4>Lead research</h4><p>Research businesses from public sources and structure useful company details for human review.</p></article>
+          <article class="card" data-use-case data-category="sales"><span class="item-num">07</span><h4>Account preparation</h4><p>Gather public company context before a sales or customer conversation.</p></article>
+          <article class="card" data-use-case data-category="sales"><span class="item-num">08</span><h4>Prospect list enrichment</h4><p>Look up selected public business details and organize results alongside existing records.</p></article>
+          <article class="card" data-use-case data-category="sales"><span class="item-num">09</span><h4>Personalized outreach preparation</h4><p>Use researched context to prepare relevant drafts for a person to review before sending.</p></article>
+          <article class="card" data-use-case data-category="sales"><span class="item-num">10</span><h4>CRM cleanup support</h4><p>Review browser-accessible records and help organize or standardize information.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="marketing-heading" data-category-group="marketing">
+        <div class="section-header"><h3 id="marketing-heading">Marketing</h3><span class="section-sub">11–15</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="marketing"><span class="item-num">11</span><h4>Content research</h4><p>Collect source material and links to support articles, briefs, and campaign planning.</p></article>
+          <article class="card" data-use-case data-category="marketing"><span class="item-num">12</span><h4>SEO content gap research</h4><p>Review selected search and competitor pages to help identify topics worth evaluating.</p></article>
+          <article class="card" data-use-case data-category="marketing"><span class="item-num">13</span><h4>Campaign and creative research</h4><p>Gather examples and public references to inform campaign concepts.</p></article>
+          <article class="card" data-use-case data-category="marketing"><span class="item-num">14</span><h4>Social content monitoring</h4><p>Review accessible public pages and organize noteworthy posts or themes.</p></article>
+          <article class="card" data-use-case data-category="marketing"><span class="item-num">15</span><h4>Influencer and partner research</h4><p>Research public profiles and pages to prepare a partnership shortlist for human review.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="operations-heading" data-category-group="operations">
+        <div class="section-header"><h3 id="operations-heading">Operations</h3><span class="section-sub">16–20</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="operations"><span class="item-num">16</span><h4>Repetitive browser workflows</h4><p>Handle repeatable navigation and data-entry steps in supported browser interfaces.</p></article>
+          <article class="card" data-use-case data-category="operations"><span class="item-num">17</span><h4>Form preparation</h4><p>Help fill known form fields from supplied information, leaving unknown personal facts blank.</p></article>
+          <article class="card" data-use-case data-category="operations"><span class="item-num">18</span><h4>Spreadsheet enrichment</h4><p>Work through spreadsheet rows to look up or organize requested information.</p></article>
+          <article class="card" data-use-case data-category="operations"><span class="item-num">19</span><h4>Directory data collection</h4><p>Collect selected directory details and organize them into usable records.</p></article>
+          <article class="card" data-use-case data-category="operations"><span class="item-num">20</span><h4>Document and page review</h4><p>Read browser-accessible pages and summarize or structure information for follow-up.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="cx-heading" data-category-group="customer experience">
+        <div class="section-header"><h3 id="cx-heading">Customer experience</h3><span class="section-sub">21–22</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="customer experience"><span class="item-num">21</span><h4>Support knowledge research</h4><p>Find relevant public help content and assemble a source-linked reference for support teams.</p></article>
+          <article class="card" data-use-case data-category="customer experience"><span class="item-num">22</span><h4>Review and feedback analysis</h4><p>Collect selected review or feedback text and organize themes for human assessment.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="recruiting-heading" data-category-group="recruiting">
+        <div class="section-header"><h3 id="recruiting-heading">Recruiting</h3><span class="section-sub">23</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="recruiting"><span class="item-num">23</span><h4>Candidate and role research</h4><p>Organize public role or profile information to support a recruiter's review.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="finance-heading" data-category-group="finance and administration">
+        <div class="section-header"><h3 id="finance-heading">Finance and administration</h3><span class="section-sub">24</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="finance and administration"><span class="item-num">24</span><h4>Expense and invoice preparation</h4><p>Help organize browser-accessible records and supplied details for administrative review.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="personal-heading" data-category-group="personal productivity">
+        <div class="section-header"><h3 id="personal-heading">Personal productivity</h3><span class="section-sub">25</span></div>
+        <div class="grid-2">
+          <article class="card" data-use-case data-category="personal productivity"><span class="item-num">25</span><h4>Trip and activity planning research</h4><p>Compare useful public travel or activity information and organize it into a plan.</p></article>
+        </div>
+      </section>
+    </section>
+
+    <section id="promotion">
+      <div class="section-header">
+        <h2>04 · Promotion methods</h2>
+        <span class="section-sub">Two practical approaches · use real product behavior</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="story-kicker">Short-form video</span>
+          <h3 class="story-title">Short demo clips for LinkedIn, YouTube Shorts, and Instagram Reels</h3>
+          <p><strong>Hook</strong><br>“Watch a browser task go from scattered tabs to an organized result.”</p>
+          <h4>Execution</h4>
+          <p>Show one real, permitted workflow in a 20–35 second screen recording: the task, a few clear browser steps, and the resulting organized output. Add captions, identify the workflow, and end with a simple invitation to try rtrvr.ai. Use only real product behavior; do not imply a feature that the demo does not show.</p>
+        </article>
+        <article class="card">
+          <span class="story-kicker">Workflow post</span>
+          <h3 class="story-title">A useful, source-linked workflow post for LinkedIn, X, or relevant communities</h3>
+          <p><strong>Hook</strong><br>“Here is the repeatable research workflow behind this result—and what I still verify by hand.”</p>
+          <h4>Execution</h4>
+          <p>Publish a concise before-and-after example with the task, the steps, a small sample of the result, and a transparent note about human review. Link to the demo or product, adapt the post to each platform, and participate only where promotional posts are welcome. Avoid mass posting, unsolicited messages, and unsupported performance claims.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="review-and-cta">
+      <div class="section-header">
+        <h2>05 · Human review &amp; next step</h2>
+        <span class="section-sub">Keep the call to action distinct from the review guidance</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Human-review note</h3>
+          <p>Review generated research and outputs before relying on them for important decisions or actions.</p>
+        </article>
+        <article class="card">
+          <h3>Call to action</h3>
+          <p>Explore rtrvr.ai for your browser workflows.</p>
+          <p><a href="https://rtrvr.ai">https://rtrvr.ai</a></p>
+        </article>
+      </div>
+    </section>
+    
+  
+<nav class="pagination" aria-label="Page navigation">
+  <a class="page-link prev" href="#quick" data-page-tab="quick"><span class="kicker">Previous page</span><span class="label">&larr; Remix Quest</span></a>
+  <a class="page-link next" href="#signup" data-page-tab="signup"><span class="kicker">Next page</span><span class="label">Sign up &rarr;</span></a>
+</nav>
+            </div>
+        </div>
+
+        <!-- ============ PAGE 4: Sign up (from signup-justintime.html) ============ -->
+        <div id="page-signup" class="page" data-page="signup" hidden>
+    <section id="signup" class="px-gutter py-section scroll-mt-20">
+        <div class="max-w-content mx-auto grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-3">Referral invite</p>
+                <h2 class="text-3xl sm:text-4xl font-black leading-heading tracking-display text-ink">Get started with rtrvr.ai</h2>
+                <p class="mt-4 text-muted leading-body max-w-lg">Use the referral code (promo code) below when you sign up for the rtrvr.ai browser app. The code is applied automatically when you open the signup page with this button.</p>
+            </div>
+            <div class="bg-canvas border border-ink rounded-card p-card shadow-lime">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">Referral / promo code</p>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                    <span id="promo-code" class="font-mono text-2xl font-bold text-ink tracking-wider select-all">JUSTINTIME</span>
+                    <button type="button" id="copy-promo-btn" class="px-4 py-2 rounded-control border border-ink bg-paper font-bold text-sm hover:bg-sky" aria-describedby="copy-promo-status">Copy promo code</button>
+                </div>
+                <p id="copy-promo-status" role="status" aria-live="polite" class="mt-2 text-sm text-muted"></p>
+                <a href="https://rtrvr.ai/?ref=JUSTINTIME" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex w-full items-center justify-center gap-2 px-6 py-3 bg-ink text-paper border border-ink font-bold rounded-control shadow-sky hover:shadow-lime hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">Sign up with promo code JUSTINTIME</a>
+                <p class="mt-3 text-xs text-muted leading-body">The button opens rtrvr.ai with the referral code (promo code) <strong class="text-ink">JUSTINTIME</strong>. If the code is not applied automatically, paste it during signup.</p>
+            </div>
+        </div>
+    </section>
+<nav class="pagination px-gutter" aria-label="Page navigation">
+  <a class="page-link prev" href="#plan" data-page-tab="plan"><span class="kicker">Previous page</span><span class="label">&larr; Video Plan</span></a>
+</nav>
+        </div>
+
+    </main>
+    <!-- Footer (dark fill reserved for footer areas) -->
+    <footer class="bg-ink text-paper px-gutter py-12 border-t border-ink">
+        <div class="max-w-content mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-black text-paper tracking-display">rtrvr<span class="inline-block w-2 h-2 bg-lime mx-0.5 align-middle" aria-hidden="true"></span>ai</span>
+                <span class="text-paper/40" aria-hidden="true">|</span>
+                <span class="text-sm text-paper/70">Simulated Prototype Environment</span>
+            </div>
+            <div class="text-sm text-paper/70 text-center md:text-right">
+                <p class="text-paper/70">&copy; 2026 rtrvr.ai Prototype. All rights reserved.</p>
+                <p class="mt-1 text-paper/70">No actual data collection or browser automation occurs on this page.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" aria-live="polite"></div>
+    <script src="js/rt-try.js"></script>
+    <script src="js/rt-router.js"></script>
+    <script src="js/rt-signup.js"></script>
+    <script type="module" src="js/rt-quick.js"></script>
+    <script type="module" src="js/rt-plan.js"></script>
+    <script src="js/rt-promo.js"></script>
+</body>
+</html>
