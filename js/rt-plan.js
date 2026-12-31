@@ -18,19 +18,11 @@
     if (!target) return;
     const text = target.textContent;
     try {
-      await navigator.clipboard.writeText(text);
+      if (window.rtCopyText) { await window.rtCopyText(text); }
+      else { await navigator.clipboard.writeText(text); }
       announce('Copied to clipboard.');
     } catch (_) {
-      const temporary = document.createElement('textarea');
-      temporary.value = text;
-      temporary.setAttribute('readonly', '');
-      temporary.style.position = 'fixed';
-      temporary.style.opacity = '0';
-      document.body.appendChild(temporary);
-      temporary.select();
-      const copied = document.execCommand('copy');
-      temporary.remove();
-      announce(copied ? 'Copied to clipboard.' : 'Copy was unavailable. Select and copy the text.');
+      announce('Copy was unavailable. Select and copy the text.');
     }
   });
 

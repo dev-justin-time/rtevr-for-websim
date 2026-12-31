@@ -25,7 +25,7 @@ Date: 2026-12-30.
 
 ## Files
 - **Root:** `rt.html`, `demo.html`, `demo.md`, `rtrvr.css`, `readme.md`, `rtrvr-ai-brand-guide.pdf`, `backup-2026-12-30/`
-- **Demo page:** `demo.html` is a prompt catalog (27 demos). It has search, category filter, copy buttons, and a "Copy both" button. Student demos are listed first.
+- **Demo page:** `demo.html` is a prompt catalog (27 demos). It has search, category filter, and copy buttons. Demos are listed in catalog order 01-27 (General 1-20, Student-focused 21-27).
 - **JS:** `js/tailwind-config.js`, `js/rt-data.js`, `js/rt-try.js`, `js/rt-router.js`, `js/rt-signup.js`, `js/rt-quick.js`, `js/rt-plan.js`, `js/rt-promo.js`
 - **Backup:** `backup-2026-12-30/` (old root HTML, old signup assets, pre-split `rt.html`, old CSS)
 

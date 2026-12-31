@@ -73,36 +73,99 @@
         <!-- ============ PAGE 1: Try It ============ -->
         <div id="page-try" class="page" data-page="try">
 
-        <!-- Hero Section -->
+        <!-- Hero Section: two-column popular layout (copy + browser mockup) -->
         <section class="relative overflow-hidden px-gutter pt-16 pb-section sm:pt-24">
-            <div class="max-w-content mx-auto text-center">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-control bg-paper border border-ink font-mono text-xs font-bold uppercase tracking-widest text-ink mb-6">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-coral border border-ink"></span>
-                    </span>
-                    Interactive Prototype Environment
+            <div class="max-w-content mx-auto grid lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-control bg-paper border border-ink font-mono text-xs font-bold uppercase tracking-widest text-ink mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-coral border border-ink"></span>
+                        </span>
+                        Interactive Prototype Environment
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl xl:text-7xl font-black text-ink leading-heading tracking-display mb-6">
+                        See what <span class="bg-lime border border-ink px-2 box-decoration-clone">rtrvr.ai</span> can do<br class="hidden sm:block"> before you commit.
+                    </h1>
+                    <p class="mt-4 max-w-2xl mx-auto lg:mx-0 text-lg sm:text-xl text-muted leading-body">
+                        Explore a guided, simulated preview of autonomous browser research and automation.
+                        <span class="text-ink font-semibold">No account required. No data leaves your browser.</span>
+                        All actions below are clearly simulated for demonstration purposes.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start">
+                        <a href="#demo-prompts" class="inline-flex items-center justify-center px-7 py-3.5 border border-ink text-base font-bold rounded-control text-paper bg-ink shadow-lime hover:shadow-sky hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+                            Pick a demo
+                        </a>
+                        <a href="#signup" data-page-tab="signup" class="inline-flex items-center justify-center px-7 py-3.5 border border-ink text-base font-bold rounded-control text-ink bg-paper shadow-sky hover:shadow-lime hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
+                            Sign up with JUSTINTIME
+                        </a>
+                        <button type="button" id="playIntro" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-ink text-base font-bold rounded-control text-ink bg-paper hover:bg-sky transition-colors">
+                            <span aria-hidden="true">&#9654;</span> Play intro <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">Simulated</span>
+                        </button>
+                    </div>
+                    <p class="mt-6 text-sm text-muted flex items-center justify-center lg:justify-start gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        100% Client-side simulation. Zero telemetry.
+                    </p>
                 </div>
-                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-ink leading-heading tracking-display mb-6">
-                    See what <span class="bg-lime border border-ink px-2 box-decoration-clone">rtrvr.ai</span> can do<br class="hidden sm:block"> before you commit.
-                </h1>
-                <p class="mt-4 max-w-2xl mx-auto text-lg sm:text-xl text-muted leading-body">
-                    Explore a guided, simulated preview of autonomous browser research and automation.
-                    <span class="text-ink font-semibold">No account required. No data leaves your browser.</span>
-                    All actions below are clearly simulated for demonstration purposes.
-                </p>
-                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#demo-prompts" class="inline-flex items-center justify-center px-7 py-3.5 border border-ink text-base font-bold rounded-control text-paper bg-ink shadow-lime hover:shadow-sky hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                        Pick a demo
-                    </a>
-                    <a href="#signup" data-page-tab="signup" class="inline-flex items-center justify-center px-7 py-3.5 border border-ink text-base font-bold rounded-control text-ink bg-paper shadow-sky hover:shadow-lime hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                        Sign up with JUSTINTIME
-                    </a>
+
+                <!-- Browser mockup art (simulated workspace) -->
+                <div class="relative mx-auto w-full max-w-xl" aria-label="Illustration of a simulated browser research workflow">
+                    <div class="bg-paper border border-ink rounded-card shadow-sky overflow-hidden">
+                        <div class="bg-canvas px-4 py-3 border-b border-ink flex items-center gap-3">
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-coral border border-ink"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow border border-ink"></span>
+                                <span class="w-3 h-3 rounded-full bg-mint border border-ink"></span>
+                            </div>
+                            <div class="flex-1 bg-paper rounded-control px-3 py-1 text-xs font-mono text-muted border border-ink truncate">preview://your-workflow</div>
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-widest bg-lime border border-ink rounded-control px-2 py-0.5 text-ink">Demo</span>
+                        </div>
+                        <div class="flex">
+                            <div class="hidden sm:flex flex-col items-center gap-4 w-12 py-4 bg-canvas border-r border-ink font-mono text-sm text-muted">
+                                <span class="text-ink font-black">r.</span>
+                                <span>&#8962;</span><span>&#8981;</span><span>&#9636;</span>
+                            </div>
+                            <div class="flex-1 p-4 sm:p-5 space-y-3">
+                                <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-muted flex items-center justify-between gap-2">
+                                    Sample workspace <span class="bg-canvas border border-ink rounded-control px-2 py-0.5">Simulated</span>
+                                </p>
+                                <h3 class="text-xl font-extrabold text-ink leading-heading tracking-display">Market scan</h3>
+                                <div class="bg-canvas border border-ink rounded-control px-3 py-2 text-sm font-semibold text-ink flex items-center justify-between gap-2">
+                                    <span>Find 3 sustainable coffee brands</span><span class="text-muted" aria-hidden="true">&#8629;</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                    <span class="w-8 h-8 shrink-0 rounded-card border border-ink bg-lime flex items-center justify-center font-mono text-xs font-bold text-ink">N</span>
+                                    <span class="min-w-0 flex-1"><b class="block text-sm text-ink leading-tight">Northstar Roasters</b><small class="block text-xs font-mono text-muted">northstar.example &middot; sourcing</small></span>
+                                    <span class="text-ink font-bold" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2">
+                                    <span class="w-8 h-8 shrink-0 rounded-card border border-ink bg-sky flex items-center justify-center font-mono text-xs font-bold text-ink">B</span>
+                                    <span class="min-w-0 flex-1"><b class="block text-sm text-ink leading-tight">Bright Day Coffee</b><small class="block text-xs font-mono text-muted">brightday.example &middot; packaging</small></span>
+                                    <span class="text-ink font-bold" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-canvas border border-ink rounded-card p-2 opacity-70">
+                                    <span class="w-8 h-8 shrink-0 rounded-card border border-ink bg-pink flex items-center justify-center font-mono text-xs font-bold text-ink">F</span>
+                                    <span class="min-w-0 flex-1"><b class="block text-sm text-ink leading-tight">Field Notes Coffee</b><small class="block text-xs font-mono text-muted">fieldnotes.example &middot; mission</small></span>
+                                    <span class="text-ink font-bold" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-ink font-mono text-[11px] font-bold text-ink">
+                                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-mint border border-ink" aria-hidden="true"></span> Preview complete</span>
+                                    <span class="text-muted">03 sources</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden sm:flex absolute -top-4 -left-3 items-center gap-2 bg-paper border border-ink rounded-control px-3 py-2 shadow-lime">
+                        <span class="font-mono text-sm text-ink" aria-hidden="true">&#8981;</span>
+                        <span class="leading-tight"><small class="block font-mono text-[9px] font-bold uppercase tracking-widest text-muted">Researching</small><b class="block text-xs text-ink">Product landscape</b></span>
+                        <span class="font-mono text-[9px] font-bold uppercase tracking-widest bg-lime border border-ink rounded-control px-1.5 py-0.5 text-ink">Demo</span>
+                    </div>
+                    <div class="hidden sm:flex absolute -bottom-5 right-2 items-center gap-2 bg-paper border border-ink rounded-control px-3 py-2 shadow-sky">
+                        <span class="font-mono text-sm text-ink" aria-hidden="true">&#8627;</span>
+                        <span class="leading-tight"><small class="block font-mono text-[9px] font-bold uppercase tracking-widest text-muted">Output</small><b class="block text-xs text-ink">Research, organized.</b></span>
+                    </div>
                 </div>
-                <p class="mt-6 text-sm text-muted flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    100% Client-side simulation. Zero telemetry.
-                </p>
             </div>
         </section>
 
@@ -124,7 +187,7 @@
                             <label for="demo-select" class="block text-sm font-bold text-ink mb-2">Choose a demo</label>
                             <select id="demo-select" class="w-full bg-canvas border border-ink rounded-control px-4 py-3 text-ink text-sm"></select>
                         </div>
-                        <div class="flex flex-wrap gap-2" id="demo-chips">
+                        <div class="flex flex-wrap gap-2">
                             <span class="inline-flex items-center px-2.5 py-1 rounded-control text-[11px] font-mono font-bold uppercase tracking-wider border border-ink bg-canvas text-ink" id="demo-cat-chip">Student</span>
                             <span class="inline-flex items-center px-2.5 py-1 rounded-control text-[11px] font-mono font-bold uppercase tracking-wider border border-ink bg-canvas text-muted" id="demo-id-chip">#11</span>
                         </div>
@@ -262,19 +325,21 @@
                             Brand Assets (Local Only)
                         </h3>
 
-                        <!-- Dropzone -->
-                        <div id="dropzone" class="border-2 border-dashed border-ink rounded-control p-8 text-center bg-canvas hover:bg-sky/40 transition-colors cursor-pointer" tabindex="0" role="button" aria-label="Upload brand logo image">
-                            <input type="file" id="logo-upload" class="hidden" accept="image/*" aria-describedby="upload-desc">
-                            <div id="upload-placeholder">
-                                <svg class="mx-auto h-12 w-12 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-                                <p class="mt-2 text-sm font-semibold text-ink">Click to upload or drag and drop</p>
-                                <p id="upload-desc" class="text-xs text-muted mt-1">PNG, JPG, SVG up to 5MB (Simulated)</p>
+                        <!-- Media pack: multi-image drop zone, stored locally in this browser -->
+                        <div>
+                            <input type="file" id="mediaFiles" class="hidden" accept="image/*" multiple aria-describedby="upload-desc">
+                            <label for="mediaFiles" id="dropzone" class="block border-2 border-dashed border-ink rounded-control p-8 text-center bg-canvas hover:bg-sky/40 transition-colors cursor-pointer" tabindex="0" role="button" aria-label="Upload brand images">
+                                <span class="mx-auto h-12 w-12 text-muted flex items-center justify-center" aria-hidden="true">
+                                    <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                </span>
+                                <span class="mt-2 block text-sm font-semibold text-ink">Drop your brand files here</span>
+                                <span id="upload-desc" class="block text-xs text-muted mt-1">or browse files &middot; PNG, JPG, WEBP &middot; up to 4 images &middot; held locally, not uploaded</span>
+                            </label>
+                            <div class="mt-3 flex flex-wrap items-center gap-3">
+                                <p id="uploadNotice" class="text-xs text-muted flex-1 min-w-[12rem]" aria-live="polite">Nothing selected yet.</p>
+                                <button type="button" id="clearMedia" class="text-xs font-bold text-ink underline underline-offset-2 hover:text-coral disabled:opacity-40 disabled:no-underline" disabled>Clear local media</button>
                             </div>
-                            <div id="upload-preview" class="hidden">
-                                <img id="preview-image" src="" alt="Brand logo preview" class="max-h-32 mx-auto rounded-card border border-ink mb-2">
-                                <p class="text-sm font-semibold text-ink">Image loaded locally</p>
-                                <button type="button" id="remove-image" class="mt-2 text-xs font-bold text-ink underline underline-offset-2 hover:text-coral">Remove</button>
-                            </div>
+                            <div id="imagePreview" class="mt-3 grid grid-cols-4 gap-2"></div>
                         </div>
 
                         <!-- Guidelines -->
@@ -315,9 +380,10 @@
                                 <div id="preview-logo-box" class="w-12 h-12 rounded-card bg-paper flex items-center justify-center text-[10px] font-mono text-muted border border-ink overflow-hidden">
                                     <span>No Logo</span>
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <h4 class="font-extrabold text-ink" style="color: var(--preview-primary, #171717)">Acme Research Corp</h4>
                                     <p class="text-sm text-muted">Automated market analysis generated</p>
+                                    <p id="guideline-echo" class="mt-1 text-xs text-muted leading-body">Add notes to shape your preview.</p>
                                 </div>
                             </div>
                             <div class="mt-3 h-2 w-full bg-paper border border-ink rounded-control overflow-hidden">
@@ -964,8 +1030,61 @@ This overview describes potential workflows for an AI browser agent. Review resu
     </footer>
 
     <div class="toast-container" aria-live="polite"></div>
+
+    <!-- Simulated intro player (from the pasted prototype logic) -->
+    <div class="intro-backdrop" id="introDialog" hidden>
+        <section class="intro-player" role="dialog" aria-modal="true" aria-labelledby="introHeading" aria-describedby="introDescription">
+            <div class="intro-player-top">
+                <span class="intro-wordmark">rtrvr<span>.ai</span><i aria-hidden="true"></i></span>
+                <span class="intro-label">Simulated intro &middot; no live browser</span>
+                <button class="intro-close" id="closeIntro" type="button" aria-label="Close intro">&times;</button>
+            </div>
+            <div class="intro-title-row">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-num">A GUIDED PREVIEW</span> &middot; FICTIONAL FLOW</div>
+                    <h2 id="introHeading" tabindex="-1">Research, <span>in motion.</span></h2>
+                </div>
+                <p id="introDescription">A short illustrated simulation using fictional example sources. Nothing is connected or browsed for real.</p>
+            </div>
+            <div class="intro-scene" id="introVisual">
+                <div class="intro-scene-orbit"></div>
+                <div class="intro-browser">
+                    <div class="intro-browser-bar"><span><i></i><i></i><i></i></span><b>preview://fictional-workflow</b><em>SIMULATED</em></div>
+                    <div class="intro-browser-body">
+                        <div class="intro-browser-task"><small>YOUR TASK</small><b>Find the useful signal.</b><span>Sample research &middot; sustainability scan</span></div>
+                        <div class="intro-source-list">
+                            <div class="intro-source" data-intro-stage="1"><i class="intro-source-icon">&#8981;</i><span><b>Browser research</b><small>Searching fictional pages</small></span><em>01</em></div>
+                            <div class="intro-source" data-intro-stage="2"><i class="intro-source-icon">&#8599;</i><span><b>Navigation</b><small>Opening .example sources</small></span><em>02</em></div>
+                            <div class="intro-source" data-intro-stage="2"><i class="intro-source-icon">&#9636;</i><span><b>Data collection</b><small>Gathering sample details</small></span><em>03</em></div>
+                            <div class="intro-source" data-intro-stage="3"><i class="intro-source-icon">&#10003;</i><span><b>Organized results</b><small>Northstar &middot; Bright Day &middot; Field Notes</small></span><em>04</em></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-scene-spark" aria-hidden="true">&#10035;</div>
+                <div class="intro-scene-caption" id="introCaption">A clear task is the starting point.</div>
+            </div>
+            <div class="intro-control-row">
+                <div class="intro-buttons">
+                    <button class="intro-control primary" id="introPlay" type="button" aria-label="Play intro">&#9654; <span>Play</span></button>
+                    <button class="intro-control" id="introPause" type="button" aria-label="Pause intro" disabled>&#8546; <span>Pause</span></button>
+                    <button class="intro-control" id="introReplay" type="button" aria-label="Replay intro">&#8635; <span>Replay</span></button>
+                </div>
+                <label class="intro-timeline">
+                    <span class="sr-only">Intro progress</span>
+                    <input id="introProgress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Intro progress" aria-valuetext="00:00 of 00:10">
+                    <span id="introTime">00:00 / 00:10</span>
+                </label>
+                <span class="intro-demo-chip">Demo only</span>
+            </div>
+            <p class="intro-status" id="introLive" role="status" aria-live="polite">Intro ready. This is a simulated experience.</p>
+        </section>
+    </div>
+    <div id="rt-toast" role="status" aria-live="polite"></div>
+
+    <script src="js/rt-copy.js"></script>
     <script src="js/rt-demos.js"></script>
     <script src="js/rt-try.js"></script>
+    <script src="js/rt-intro.js"></script>
     <script src="js/rt-router.js"></script>
     <script src="js/rt-signup.js"></script>
     <script type="module" src="js/rt-quick.js"></script>

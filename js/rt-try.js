@@ -8,60 +8,118 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        // --- File Upload & Preview Logic ---
+        // --- Media Pack Upload & Preview (local only, IndexedDB) ---
+        // Logic adapted from the pasted prototype (backed up in backup-2026-12-30-pasted/).
         const dropzone = document.getElementById('dropzone');
-        const logoUpload = document.getElementById('logo-upload');
-        const uploadPlaceholder = document.getElementById('upload-placeholder');
-        const uploadPreview = document.getElementById('upload-preview');
-        const previewImage = document.getElementById('preview-image');
-        const removeImageBtn = document.getElementById('remove-image');
+        const mediaFiles = document.getElementById('mediaFiles');
+        const imagePreview = document.getElementById('imagePreview');
+        const uploadNotice = document.getElementById('uploadNotice');
+        const clearMediaBtn = document.getElementById('clearMedia');
         const previewLogoBox = document.getElementById('preview-logo-box');
+        let previewUrls = [];
+        const databaseName = 'rtrvr-preview-media';
+        const storeName = 'assets';
 
-        dropzone.addEventListener('click', () => logoUpload.click());
-        dropzone.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                logoUpload.click();
+        function openDatabase() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) { reject(new Error('Local image storage is unavailable.')); return; }
+                const request = indexedDB.open(databaseName, 1);
+                request.onupgradeneeded = () => {
+                    if (!request.result.objectStoreNames.contains(storeName)) request.result.createObjectStore(storeName, { keyPath: 'id' });
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error || new Error('Could not open local media storage.'));
+            });
+        }
+        async function mediaRequest(mode, action) {
+            const db = await openDatabase();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, mode);
+                let request;
+                try { request = action(tx.objectStore(storeName)); }
+                catch (error) { db.close(); reject(error); return; }
+                tx.oncomplete = () => { const result = request && request.result; db.close(); resolve(result); };
+                tx.onerror = tx.onabort = () => { const error = tx.error; db.close(); reject(error || new Error('Local media storage failed.')); };
+            });
+        }
+        function showImages(records) {
+            previewUrls.forEach(URL.revokeObjectURL);
+            previewUrls = records.map(record => URL.createObjectURL(record.blob));
+            if (imagePreview) {
+                imagePreview.replaceChildren(...records.map((record, index) => {
+                    const img = document.createElement('img');
+                    img.src = previewUrls[index];
+                    img.alt = 'Local preview of ' + record.name;
+                    img.className = 'w-full h-20 object-cover rounded-card border border-ink bg-paper';
+                    return img;
+                }));
             }
-        });
-
-        logoUpload.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const objectUrl = URL.createObjectURL(file);
-                previewImage.src = objectUrl;
-                uploadPlaceholder.classList.add('hidden');
-                uploadPreview.classList.remove('hidden');
-
-                // Update live preview box
-                previewLogoBox.innerHTML = `<img src="${objectUrl}" class="w-full h-full object-cover" alt="Uploaded logo">`;
+            if (previewLogoBox) {
+                previewLogoBox.innerHTML = records.length
+                    ? '<img src="' + previewUrls[0] + '" class="w-full h-full object-cover" alt="Uploaded brand image">'
+                    : '<span>No Logo</span>';
             }
-        });
-
-        removeImageBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            logoUpload.value = '';
-            uploadPlaceholder.classList.remove('hidden');
-            uploadPreview.classList.add('hidden');
-            previewLogoBox.innerHTML = '<span>No Logo</span>';
-        });
-
-        // Drag and drop support
-        dropzone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropzone.classList.add('bg-sky/40');
-        });
-        dropzone.addEventListener('dragleave', () => {
-            dropzone.classList.remove('bg-sky/40');
-        });
-        dropzone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropzone.classList.remove('bg-sky/40');
-            if (e.dataTransfer.files.length) {
-                logoUpload.files = e.dataTransfer.files;
-                logoUpload.dispatchEvent(new Event('change'));
+            if (uploadNotice) {
+                uploadNotice.textContent = records.length
+                    ? records.length + ' image' + (records.length === 1 ? '' : 's') + ' stored locally in this browser. Not uploaded.'
+                    : 'No local media saved.';
             }
-        });
+            if (clearMediaBtn) clearMediaBtn.disabled = records.length === 0;
+        }
+        async function restoreImages() {
+            try {
+                const records = await mediaRequest('readonly', store => store.getAll());
+                records.sort((a, b) => a.savedAt - b.savedAt);
+                showImages(records.slice(-4));
+            } catch (error) {
+                if (uploadNotice) uploadNotice.textContent = 'Local preview only: ' + error.message;
+                if (clearMediaBtn) clearMediaBtn.disabled = true;
+            }
+        }
+        async function saveImages(files) {
+            const filesToSave = [...files].filter(file => file.type.startsWith('image/')).slice(0, 4);
+            if (!filesToSave.length) { if (uploadNotice) uploadNotice.textContent = 'Choose image files to preview.'; return; }
+            try {
+                await mediaRequest('readwrite', store => store.clear());
+                for (const file of filesToSave) {
+                    const record = { id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random(), name: file.name, blob: file, savedAt: Date.now() };
+                    await mediaRequest('readwrite', store => store.put(record));
+                }
+                await restoreImages();
+            } catch (error) {
+                const localOnly = filesToSave.map(file => ({ name: file.name, blob: file }));
+                showImages(localOnly);
+                if (uploadNotice) uploadNotice.textContent = 'Previewing locally for this page only; browser storage unavailable: ' + error.message;
+            }
+        }
+        async function clearImages() {
+            try { await mediaRequest('readwrite', store => store.clear()); await restoreImages(); }
+            catch (error) { if (uploadNotice) uploadNotice.textContent = 'Could not clear local images: ' + error.message; }
+        }
+        if (mediaFiles) mediaFiles.addEventListener('change', () => saveImages(mediaFiles.files));
+        if (clearMediaBtn) clearMediaBtn.addEventListener('click', clearImages);
+        if (dropzone) {
+            dropzone.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (mediaFiles) mediaFiles.click(); }
+            });
+            ['dragenter', 'dragover'].forEach(type => dropzone.addEventListener(type, event => {
+                event.preventDefault(); dropzone.classList.add('bg-sky/40');
+            }));
+            ['dragleave', 'drop'].forEach(type => dropzone.addEventListener(type, event => {
+                event.preventDefault(); dropzone.classList.remove('bg-sky/40');
+                if (type === 'drop') saveImages(event.dataTransfer.files);
+            }));
+        }
+        restoreImages();
+
+        // Brand notes echo in the live preview
+        const guidelinesBox = document.getElementById('guidelines');
+        const guidelineEcho = document.getElementById('guideline-echo');
+        if (guidelinesBox && guidelineEcho) {
+            guidelinesBox.addEventListener('input', (e) => {
+                guidelineEcho.textContent = e.currentTarget.value.trim() || 'Add notes to shape your preview.';
+            });
+        }
 
         // --- Color Picker Live Preview ---
         const colorPrimary = document.getElementById('color-primary');
@@ -216,10 +274,21 @@
         runDemoBtn.addEventListener('click', runSimulation);
 
         // --- Copy & Download Functions ---
+        function rtToast(message) {
+            const toast = document.getElementById('rt-toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            window.clearTimeout(rtToast.timer);
+            rtToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2400);
+        }
         function copyResults() {
             const text = buildResults().map(r => `${r.title} (${r.source}): ${r.metric}`).join('\n');
-            navigator.clipboard.writeText(`Simulated Research Summary:\n\n${text}\n\n[Generated by rtrvr.ai Prototype]`).then(() => {
-                alert('Summary copied to clipboard!');
+            const payload = `Simulated Research Summary:\n\n${text}\n\n[Generated by rtrvr.ai Prototype]`;
+            (window.rtCopyText ? window.rtCopyText(payload) : navigator.clipboard.writeText(payload)).then(() => {
+                rtToast('Summary copied to clipboard.');
+            }).catch(() => {
+                rtToast('Copy failed. Select the text and copy by hand.');
             });
         }
 
@@ -231,6 +300,7 @@
             document.body.appendChild(downloadAnchorNode);
             downloadAnchorNode.click();
             downloadAnchorNode.remove();
+            rtToast('Simulated results downloaded.');
         }
 
         // --- Pitch Copy Template ---
@@ -245,9 +315,13 @@
 3. The Proof: "In our simulation, we extracted and organized key market metrics from multiple sources with zero manual intervention."
 4. The Ask: "Let's schedule a 15-minute call to discuss a pilot program for your intelligence team."`;
 
-            navigator.clipboard.writeText(template).then(() => {
+            (window.rtCopyText ? window.rtCopyText(template) : navigator.clipboard.writeText(template)).then(() => {
                 pitchCopiedMsg.classList.remove('hidden');
                 setTimeout(() => pitchCopiedMsg.classList.add('hidden'), 3000);
+            }).catch(() => {
+                pitchCopiedMsg.textContent = 'Copy failed. Select the text and copy by hand.';
+                pitchCopiedMsg.classList.remove('hidden');
+                setTimeout(() => { pitchCopiedMsg.textContent = 'Copied to clipboard!'; pitchCopiedMsg.classList.add('hidden'); }, 3000);
             });
         });
 
@@ -317,18 +391,12 @@
             copyBtn.addEventListener('click', function () {
                 var d = current();
                 if (!d) return;
-                var text = d.rtrvr;
                 function done(msg) { status.textContent = msg; setTimeout(function () { status.textContent = ''; }, 1800); }
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(text).then(function () { done('Prompt copied.'); }).catch(function () { fallback(); });
-                } else { fallback(); }
-                function fallback() {
-                    var a = document.createElement('textarea');
-                    a.value = text; a.style.position = 'fixed'; a.style.top = '-1000px';
-                    document.body.appendChild(a); a.select();
-                    try { document.execCommand('copy'); done('Prompt copied.'); } catch (e) { done('Copy failed. Select the text and copy by hand.'); }
-                    a.remove();
-                }
+                (window.rtCopyText ? window.rtCopyText(d.rtrvr) : Promise.reject(new Error('no helper'))).then(function () {
+                    done('Prompt copied.');
+                }).catch(function () {
+                    done('Copy failed. Select the text and copy by hand.');
+                });
             });
 
             render();
